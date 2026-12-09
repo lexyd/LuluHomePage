@@ -1,0 +1,10 @@
+# Netlify builds the React site in lulu-landing-react/.
+# The private case studies are already encrypted in public/protected/ (committed),
+# so the build needs no password and no private/ folder.
+[build]
+  base = "lulu-landing-react"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

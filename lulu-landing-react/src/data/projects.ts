@@ -76,6 +76,106 @@ export type ProjectDetail = {
   nextProjectSlug?: string;
 };
 
+export type StoryImage = {
+  /* leave out until the image exists: a labelled placeholder is shown instead */
+  image?: string;
+  alt: string;
+  caption?: string;
+  /* what the placeholder should say is needed */
+  placeholder?: string;
+  /* optional version for dark mode */
+  imageDark?: string;
+};
+
+/* "story" template: three reading depths. Skim (hero, snapshot), story
+   (problem, insight, decisions, leadership, walkthrough, impact), and a
+   deep dive that is collapsed by default. */
+export type StoryCaseStudy = {
+  headline: string;
+  outcomeLine: string;
+  hero: {
+    before?: StoryImage & { label?: string };
+    after: StoryImage & { label?: string };
+    caption?: string;
+  };
+  snapshot: {
+    meta: { label: string; value: string }[];
+    stats: { value: string; label: string }[];
+  };
+  problem: {
+    heading: string;
+    body: string[];
+    image: StoryImage;
+    /* x and y are percentages of the image's width and height */
+    callouts: { x: number; y: number; title: string; text: string }[];
+  };
+  insight: {
+    heading: string;
+    statement: string;
+    body?: string[];
+    image?: StoryImage;
+  };
+  decisions: {
+    heading: string;
+    intro?: string;
+    items: { question: string; choice: string; why: string; cost: string }[];
+  };
+  leadership: {
+    heading: string;
+    body: string[];
+    items: { label: string; text: string }[];
+  };
+  walkthrough: {
+    eyebrow?: string;
+    heading: string;
+    intro?: string;
+    /* optional live prototype, shown on desktop above the steps */
+    /* src is what the frame shows; openSrc (optional) is where "Open full screen" goes */
+    /* renderWidth (optional): draw the page at this width and scale it to fit */
+    embed?: { src: string; openSrc?: string; title: string; note?: string; renderWidth?: number };
+    steps: { title: string; text: string; image: StoryImage }[];
+  };
+  /* optional set of live prototypes, shown after the walkthrough */
+  gallery?: {
+    eyebrow?: string;
+    heading: string;
+    intro?: string;
+    items: {
+      title: string;
+      description: string;
+      credit?: string;
+      image: StoryImage;
+      href: string;
+    }[];
+  };
+  impact: {
+    heading: string;
+    note?: string;
+    items: { value: string; label: string; text: string }[];
+  };
+  details: {
+    heading: string;
+    intro?: string;
+    items: {
+      title: string;
+      summary?: string;
+      body: string[];
+      list?: string[];
+      images?: StoryImage[];
+    }[];
+  };
+  reflection: {
+    learned: string;
+    differently?: string;
+    next?: string[];
+  };
+  closingStatement?: string;
+  nextProjectSlug?: string;
+};
+
+export const workTopics = ["Design systems", "Product design", "AI", "Interaction"] as const;
+export type WorkTopic = (typeof workTopics)[number];
+
 export type Project = {
   title: string;
   slug: string;
@@ -91,9 +191,23 @@ export type Project = {
   comingSoon?: boolean;
   group: ProjectGroup;
   detail?: ProjectDetail;
+  template?: "story";
+  story?: StoryCaseStudy;
+  /* used by the filters on the Projects page */
+  topics?: WorkTopic[];
+  /* one outcome shown on the project's card */
+  highlight?: { value: string; label: string };
+  /* optional cover for dark mode */
+  imageDark?: string;
+  /* the story is encrypted at build time and unlocked with a password */
+  protected?: boolean;
 };
 
 export const activeCaseStudySlugs = [
+  "agentic-design-system",
+  "prompt-to-figma",
+  "mrcl-drive",
+  "running-the-design-system",
   "flexible-group-booking",
   "contextual-booking-drawer",
   "immersive-product-carousel",
@@ -101,8 +215,89 @@ export const activeCaseStudySlugs = [
 
 export const featuredProjects: Project[] = [
   {
+    title: "Building an Agentic Design System for 8 Teams",
+    slug: "agentic-design-system",
+    topics: ["Design systems", "AI"],
+    highlight: { value: "~98%", label: "faster hi-fi builds in the AI pilot" },
+    category: "Publicis · Design Systems · AI",
+    company: "Publicis",
+    year: "2026",
+    description:
+      "Rebuilding a drifting design system so designers, engineers and AI agents all build on-brand UI from one source of truth.",
+    image: "/images/projects/publicis/covers/agentic.png",
+    imageDark: "/images/projects/publicis/covers/agentic-dark.png",
+    imageAlt: "Token tiers from primitive to client theme beside an agent prompt whose output passed the design system checks.",
+    visualLabel: "Agentic design system",
+    featured: true,
+    group: "Systems & Design Engineering",
+    template: "story",
+    /* Password protected: the story lives encrypted in private/case-studies */
+    protected: true,
+  },
+  {
+    title: "From Prompt to Figma",
+    slug: "prompt-to-figma",
+    topics: ["Design systems", "AI"],
+    highlight: { value: "5", label: "projects shipped through the workflow" },
+    category: "Publicis · Design Systems · AI Workflow",
+    company: "Publicis",
+    year: "2026",
+    description:
+      "An agentic design workflow: anyone can prompt AI agents on the design system, and nothing reaches the system unreviewed.",
+    image: "/images/projects/publicis/covers/workflow.png",
+    imageDark: "/images/projects/publicis/covers/workflow-dark.png",
+    imageAlt: "A prompt, the Figma file an AI agent built with a section of new components for review, and a parity check.",
+    visualLabel: "Agentic design workflow",
+    featured: true,
+    group: "Systems & Design Engineering",
+    template: "story",
+    /* Password protected: the story lives encrypted in private/case-studies */
+    protected: true,
+  },
+  {
+    title: "MRCL Drive",
+    slug: "mrcl-drive",
+    topics: ["Product design", "AI"],
+    highlight: { value: "4", label: "folder types in one access model" },
+    category: "Publicis · Product Design · AI Platform",
+    company: "Publicis",
+    year: "2026",
+    description:
+      "One drive for every file that people and AI agents touch, and a clear view of what the agent can read. I led it end to end, from research to launch.",
+    image: "/images/projects/publicis/covers/drive.png",
+    imageDark: "/images/projects/publicis/covers/drive-dark.png",
+    imageAlt: "An MRCL chat with the Drive panel open, showing the files generated in this chat as a grid.",
+    visualLabel: "MRCL Drive",
+    featured: true,
+    group: "Systems & Design Engineering",
+    template: "story",
+    /* Password protected: the story lives encrypted in private/case-studies */
+    protected: true,
+  },
+  {
+    title: "Running the Design System",
+    slug: "running-the-design-system",
+    topics: ["Design systems"],
+    highlight: { value: "8", label: "teams supported on one system" },
+    category: "Publicis · Design Operations",
+    company: "Publicis",
+    year: "2026",
+    description:
+      "Intake, office hours and training for 8 teams on one design system. Most requests weren't gaps in the system. They were gaps in what teams knew about it.",
+    image: "/images/projects/publicis/covers/ops.png",
+    imageDark: "/images/projects/publicis/covers/ops-dark.png",
+    imageAlt: "The design system map: seven places that hold the system, with an audience switcher and connectors between tools.",
+    visualLabel: "Design operations",
+    featured: true,
+    group: "Systems & Design Engineering",
+    template: "story",
+    /* Password protected: the story lives encrypted in private/case-studies */
+    protected: true,
+  },
+  {
     title: "AI Chat Input",
     slug: "symbiotique",
+    topics: ["AI", "Interaction"],
     category: "Publicis · AI · Interaction",
     company: "Publicis",
     year: "2026",
@@ -290,6 +485,7 @@ export const featuredProjects: Project[] = [
   {
     title: "Flexible Group Booking",
     slug: "flexible-group-booking",
+    topics: ["Interaction"],
     category: "Product · Booking · Interaction",
     company: "CalyPad",
     year: "2026",
@@ -548,6 +744,7 @@ export const additionalProjects: Project[] = [
   {
     title: "Contextual Booking Drawer",
     slug: "contextual-booking-drawer",
+    topics: ["Interaction"],
     category: "CalyPad · Calendar · Operations",
     company: "CalyPad",
     year: "2026",
@@ -694,6 +891,7 @@ export const additionalProjects: Project[] = [
   {
     title: "Immersive Product Carousel",
     slug: "immersive-product-carousel",
+    topics: ["Interaction"],
     category: "Lululemon · Commerce · Motion",
     company: "lululemon",
     year: "2026",
@@ -835,6 +1033,7 @@ export const additionalProjects: Project[] = [
   {
     title: "Shop the Look",
     slug: "shop-the-look",
+    topics: ["Interaction"],
     category: "Lululemon · Commerce · Interaction",
     company: "lululemon",
     year: "2026",
@@ -953,6 +1152,7 @@ export const additionalProjects: Project[] = [
   {
     title: "Floating Entity Navigation",
     slug: "floating-entity-navigation",
+    topics: ["Interaction"],
     category: "Navigation · Prototype",
     company: "Interaction Study",
     year: "2026",

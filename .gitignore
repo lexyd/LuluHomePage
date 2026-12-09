@@ -38,3 +38,5 @@ lerna-debug.log*
 
 # Large files
 *.zip
+
+node_modules.corrupt-*/

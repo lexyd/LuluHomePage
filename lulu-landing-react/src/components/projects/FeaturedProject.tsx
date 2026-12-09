@@ -10,7 +10,7 @@ type FeaturedProjectProps = {
 };
 
 const FeaturedProject = ({ project, index }: FeaturedProjectProps) => {
-  const projectPath = project.detail
+  const projectPath = project.detail || project.story || project.protected
     ? `/projects/${project.slug}`
     : `/projects#${project.slug}`;
   const metaCompany =

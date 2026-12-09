@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ProjectPlaceholderIcon from "./icons/ProjectPlaceholderIcon";
+import PrivateBadge from "./PrivateBadge";
 import "./IncomingDrops.css";
 
 interface Drop {
@@ -13,32 +14,49 @@ interface Drop {
   type?: "image" | "video";
   fit?: "phone-stage" | "contain";
   visualLabel?: string;
+  private?: boolean;
+  mediaDark?: string;
 }
 
 const drops: Drop[] = [
   {
-    id: 3,
-    title: "Flexible Group Booking",
-    metadata: "PRODUCT · DESIGN + ENGINEERING",
+    id: 1,
+    title: "Building an Agentic Design System for 8 Teams",
+    metadata: "Design systems · AI",
     description:
-      "A service-commerce platform for managing bookings and business operations.",
-    href: "/projects/flexible-group-booking",
-    media: "/images/projects/calypad/Flexible-group-phone.png",
+      "Rebuilding a drifting design system so designers, engineers and AI agents all build on-brand UI from one source of truth.",
+    href: "/projects/agentic-design-system",
+    media: "/images/projects/publicis/covers/agentic.png",
+    mediaDark: "/images/projects/publicis/covers/agentic-dark.png",
     type: "image",
-    fit: "phone-stage",
-    visualLabel: "Booking platform",
+    visualLabel: "Agentic design system",
+    private: true,
   },
   {
-    id: 4,
-    title: "Contextual Booking Drawer",
-    metadata: "CALYPAD · CALENDAR · OPERATIONS",
+    id: 2,
+    title: "From Prompt to Figma",
+    metadata: "Design systems · AI workflow",
     description:
-      "Keeping booking details in context all the way through the exit.",
-    href: "/projects/contextual-booking-drawer",
-    media: "/images/projects/calypad/contextual-booking-drawer-calendar.png",
+      "Anyone can prompt AI agents on the design system, and nothing reaches the system unreviewed.",
+    href: "/projects/prompt-to-figma",
+    media: "/images/projects/publicis/covers/workflow.png",
+    mediaDark: "/images/projects/publicis/covers/workflow-dark.png",
     type: "image",
-    fit: "contain",
-    visualLabel: "Booking drawer",
+    visualLabel: "Agentic design workflow",
+    private: true,
+  },
+  {
+    id: 3,
+    title: "MRCL Drive",
+    metadata: "Product design · AI",
+    description:
+      "One drive for every file that people and AI agents touch, led end to end from research to launch.",
+    href: "/projects/mrcl-drive",
+    media: "/images/projects/publicis/covers/drive.png",
+    mediaDark: "/images/projects/publicis/covers/drive-dark.png",
+    type: "image",
+    visualLabel: "MRCL Drive",
+    private: true,
   },
 ];
 
@@ -55,11 +73,16 @@ const DropCard = ({ drop }: { drop: Drop }) => {
             loop
             playsInline
           />
+        ) : drop.media && drop.mediaDark ? (
+          <>
+            <img className="theme-light-only" src={drop.media} alt="" />
+            <img className="theme-dark-only" src={drop.mediaDark} alt="" />
+          </>
         ) : drop.media ? (
           <img
             className={drop.fit ? `drop-media--${drop.fit}` : undefined}
             src={drop.media}
-            alt={drop.title}
+            alt=""
           />
         ) : (
           <div
@@ -81,6 +104,14 @@ const DropCard = ({ drop }: { drop: Drop }) => {
           </div>
         </div>
       </div>
+      <div className="drop-caption">
+        <h3>{drop.title}</h3>
+        <span className="drop-caption-meta">
+          <span>{drop.metadata}</span>
+          {drop.private ? <PrivateBadge /> : null}
+        </span>
+        <p>{drop.description}</p>
+      </div>
     </>
   );
 
@@ -91,7 +122,6 @@ const DropCard = ({ drop }: { drop: Drop }) => {
         href={drop.href}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Open ${drop.title}: ${drop.metadata}. ${drop.description}`}
       >
         {content}
       </a>
@@ -102,7 +132,6 @@ const DropCard = ({ drop }: { drop: Drop }) => {
     <Link
       className="drop-card"
       to={drop.href}
-      aria-label={`View ${drop.title} project: ${drop.metadata}. ${drop.description}`}
     >
       {content}
     </Link>
@@ -111,9 +140,17 @@ const DropCard = ({ drop }: { drop: Drop }) => {
 
 const IncomingDrops = () => {
   return (
-    <section className="incoming-drops-section">
+    <section className="incoming-drops-section" aria-labelledby="selected-work-title">
       <div className="drops-container">
-        <div className="drops-grid">
+        <div className="drops-header">
+          <h2 className="drops-label" id="selected-work-title">
+            Selected work
+          </h2>
+          <Link className="drops-link" to="/projects">
+            <span className="cta-text">All work</span>
+          </Link>
+        </div>
+        <div className="drops-grid drops-grid--lead">
           {drops.map((drop) => (
             <DropCard key={drop.id} drop={drop} />
           ))}

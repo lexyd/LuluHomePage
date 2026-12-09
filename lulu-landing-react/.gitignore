@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private case studies and their password: never commit (the repo is public).
+# Only their encrypted copies in public/protected/ are committed.
+private/

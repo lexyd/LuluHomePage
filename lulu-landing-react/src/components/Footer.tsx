@@ -110,8 +110,8 @@ const Footer = () => {
 
         <div className="footer-description">
           <p>
-            Always keen to chat to folks in the industry so feel free to say
-            hello.
+            Hiring for design systems or design leadership? I&apos;d love to
+            talk.
           </p>
         </div>
       </div>

@@ -23,6 +23,15 @@ const ProjectVisual = ({ project }: ProjectVisualProps) => {
     );
   }
 
+  if (project.image && project.imageDark) {
+    return (
+      <>
+        <img className="theme-light-only" src={project.image} alt={project.imageAlt} />
+        <img className="theme-dark-only" src={project.imageDark} alt={project.imageAlt} />
+      </>
+    );
+  }
+
   if (project.image) {
     return <img src={project.image} alt={project.imageAlt} />;
   }

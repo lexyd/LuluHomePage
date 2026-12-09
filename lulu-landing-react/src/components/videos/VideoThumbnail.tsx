@@ -14,7 +14,7 @@ const VideoThumbnail = ({ video }: VideoThumbnailProps) => {
     <div className="video-thumbnail">
       <img
         src={getYoutubeThumbnail(video.youtubeId)}
-        alt={`Thumbnail for ${video.title}`}
+        alt=""
         loading="lazy"
       />
       <span className="video-play-indicator" aria-hidden="true">
@@ -32,7 +32,6 @@ export const FeaturedVideoCard = ({ video }: VideoThumbnailProps) => {
       href={getYoutubeUrl(video.youtubeId)}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Watch featured video: ${video.title}`}
     >
       <VideoThumbnail video={video} />
       <div className="featured-video-copy">
@@ -44,6 +43,7 @@ export const FeaturedVideoCard = ({ video }: VideoThumbnailProps) => {
         </p>
         <span className="video-card-action">
           Watch video
+          <span className="sr-only"> on YouTube (opens in a new tab)</span>
           <ArrowRightIcon className="video-action-icon" />
         </span>
       </div>
@@ -58,7 +58,6 @@ export const VideoCard = ({ video }: VideoThumbnailProps) => {
       href={getYoutubeUrl(video.youtubeId)}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Watch video: ${video.title}`}
     >
       <VideoThumbnail video={video} />
       <div className="video-card-copy">
@@ -66,6 +65,7 @@ export const VideoCard = ({ video }: VideoThumbnailProps) => {
         <h3>{video.title}</h3>
         <span className="video-card-action">
           Watch
+          <span className="sr-only"> on YouTube (opens in a new tab)</span>
           <ArrowRightIcon className="video-action-icon" />
         </span>
       </div>

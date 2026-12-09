@@ -20,7 +20,6 @@ const ResourceCard = ({ resource }: { resource: WrittenResource }) => (
     href={resource.href}
     target="_blank"
     rel="noreferrer"
-    aria-label={`Open resource: ${resource.title}`}
   >
     <span className="projects-eyebrow">
       {resource.category} · {resource.source}
@@ -29,6 +28,7 @@ const ResourceCard = ({ resource }: { resource: WrittenResource }) => (
     <span className="resource-card-description">{resource.description}</span>
     <span className="video-card-action">
       Open resource
+      <span className="sr-only"> (opens in a new tab)</span>
       <ExternalLinkIcon className="video-action-icon" />
     </span>
   </a>
@@ -48,15 +48,16 @@ const VideosPage = () => {
   return (
     <>
       <Navigation />
-      <main className="videos-page">
+      <main id="main" className="videos-page">
         <section className="latest-videos" aria-labelledby="latest-videos-title">
           <div className="videos-rail">
             <div className="videos-section-header">
               <p className="projects-eyebrow">Resources</p>
               <h1 id="latest-videos-title">Writing & Videos</h1>
               <p>
-                Articles, tutorials, and older resources on design systems,
-                Figma, AI, and product design.
+                I teach what I practise. Videos and writing on design systems,
+                AI workflows and Figma, for the designers and engineers who
+                build with them.
               </p>
               <div className="video-filters" aria-label="Filter videos by category">
                 {videoCategories.map((category) => (
@@ -76,6 +77,7 @@ const VideosPage = () => {
               </div>
             </div>
 
+            <h2 className="sr-only">Videos</h2>
             <div className="video-grid">
               {videoArticles.map((video) => (
                 <VideoCard key={video.youtubeId} video={video} />
@@ -87,7 +89,7 @@ const VideosPage = () => {
         <section className="written-resources" aria-labelledby="written-resources-title">
           <div className="videos-rail">
             <div className="videos-section-header">
-              <h2 id="written-resources-title">Written Articles</h2>
+              <h2 id="written-resources-title">Writing</h2>
             </div>
             <div className="resource-grid">
               {writtenResources.map((resource) => (

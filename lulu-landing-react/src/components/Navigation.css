@@ -3,13 +3,13 @@
   top: 2rem;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--color-glass);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   z-index: 1000;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-card);
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--color-border);
   max-width: calc(100% - 2rem);
 }
 
@@ -25,7 +25,7 @@
 .nav-logo a {
   display: flex;
   align-items: center;
-  color: #d31334;
+  color: var(--color-accent);
   flex-shrink: 0;
 }
 
@@ -37,7 +37,7 @@
 
 .nav-link {
   text-decoration: none;
-  color: #222;
+  color: var(--color-text);
   font-family: "Saans", "Saana", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 500;
   font-size: 0.875rem;
@@ -70,12 +70,26 @@
 }
 
 .nav-link:hover {
-  color: white;
-  background: var(--lulu-dark);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+.theme-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.nav-divider {
+  align-self: center;
+  width: 1px;
+  height: 1.25rem;
+  background: var(--color-border-strong);
 }
 
 .nav-link.active {
-  color: white;
+  color: var(--color-bg);
   background: var(--lulu-dark);
 }
 
@@ -118,7 +132,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #222;
+  color: var(--color-text);
   cursor: pointer;
   transition: color 0.2s;
   font-size: inherit;
@@ -127,7 +141,7 @@
 }
 
 .nav-search:hover {
-  color: #d31334;
+  color: var(--color-accent);
 }
 
 .nav-search svg {
@@ -141,7 +155,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  color: #222;
+  color: var(--color-text);
   transition: color 0.2s;
   display: flex;
   align-items: center;
@@ -154,7 +168,7 @@
 }
 
 .nav-icon:hover {
-  color: #d31334;
+  color: var(--color-accent);
 }
 
 .mobile-menu-toggle {
@@ -206,6 +220,35 @@
   }
 
   .nav-link-text {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
+}
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }

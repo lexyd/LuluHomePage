@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "node scripts/encrypt-case-studies.mjs && vite",
+    "build": "node scripts/encrypt-case-studies.mjs && tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "encrypt": "node scripts/encrypt-case-studies.mjs"
   },
   "dependencies": {
     "@untitledui/icons": "^0.0.22",

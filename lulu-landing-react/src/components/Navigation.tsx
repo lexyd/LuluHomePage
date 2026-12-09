@@ -1,8 +1,23 @@
 import { NavLink } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 import "./Navigation.css";
 
 const Navigation = () => {
   return (
+    <>
+    <a
+      className="skip-link"
+      href="#main"
+      onClick={(event) => {
+        const main = document.querySelector("main");
+        if (!main) return;
+        event.preventDefault();
+        main.setAttribute("tabindex", "-1");
+        main.focus();
+      }}
+    >
+      Skip to content
+    </a>
     <nav className="navigation">
       <div className="nav-container">
         {/* Main Navigation Links */}
@@ -66,7 +81,7 @@ const Navigation = () => {
           <a
             href="mailto:destinyihejirika@gmail.com"
             className="nav-link"
-            aria-label="Email Destiny about hiring"
+            aria-label="Hire Me: email Destiny"
           >
             <svg
               width="16"
@@ -81,9 +96,12 @@ const Navigation = () => {
             </svg>
             <span className="nav-link-text">Hire me</span>
           </a>
+          <span className="nav-divider" aria-hidden="true" />
+          <ThemeToggle />
         </div>
       </div>
     </nav>
+    </>
   );
 };
 

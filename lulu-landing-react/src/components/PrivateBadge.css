@@ -1,0 +1,10 @@
+.private-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-text-muted);
+}
+
+.lock-icon {
+  flex: none;
+}

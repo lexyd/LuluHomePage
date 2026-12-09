@@ -8,10 +8,14 @@ import Navigation from "../components/Navigation";
 import CarouselInteractionDemo from "../components/projects/CarouselInteractionDemo";
 import type { Project, ProjectDetailMedia } from "../data/projects";
 import { activeCaseStudySlugs, allProjects } from "../data/projects";
+import ProtectedCaseStudy from "./ProtectedCaseStudy";
+import StoryCaseStudyPage from "./StoryCaseStudyPage";
 import "./ProjectDetailPage.css";
 
 const getProjectPath = (project: Project) =>
-  project.detail ? `/projects/${project.slug}` : `/projects#${project.slug}`;
+  project.detail || project.story || project.protected
+    ? `/projects/${project.slug}`
+    : `/projects#${project.slug}`;
 
 const isActiveCaseStudy = (project: Project) =>
   activeCaseStudySlugs.some((activeSlug) => activeSlug === project.slug);
@@ -110,7 +114,7 @@ const ProjectDetailPage = () => {
     return (
       <>
         <Navigation />
-        <main className="project-detail-page">
+        <main id="main" className="project-detail-page">
           <article className="project-detail-rail">
             <header className="project-detail-header">
               <nav className="project-detail-breadcrumb" aria-label="Breadcrumb">
@@ -139,6 +143,14 @@ const ProjectDetailPage = () => {
 
   if (!isActiveCaseStudy(project)) {
     return <Navigate to="/projects" replace />;
+  }
+
+  if (project.protected) {
+    return <ProtectedCaseStudy key={project.slug} project={project} />;
+  }
+
+  if (project.template === "story" && project.story) {
+    return <StoryCaseStudyPage project={project} />;
   }
 
   if (!project.detail) {
@@ -173,7 +185,7 @@ const ProjectDetailPage = () => {
   return (
     <>
       <Navigation />
-      <main className="project-detail-page">
+      <main id="main" className="project-detail-page">
         <article className="project-detail-rail">
           <header className="project-detail-header">
             <nav className="project-detail-breadcrumb" aria-label="Breadcrumb">
