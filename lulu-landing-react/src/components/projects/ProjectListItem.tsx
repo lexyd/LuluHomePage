@@ -15,7 +15,7 @@ const ProjectListItem = ({
   compact = false,
   selected = false,
 }: ProjectListItemProps) => {
-  const projectPath = project.detail
+  const projectPath = project.detail || project.story || project.protected
     ? `/projects/${project.slug}`
     : `/projects#${project.slug}`;
   const className = `project-list-item ${

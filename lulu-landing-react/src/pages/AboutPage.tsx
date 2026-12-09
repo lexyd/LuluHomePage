@@ -15,8 +15,8 @@ const values = [
     copy: "Good products should work for more people, not fewer. I try to build accessibility into the product from the start, not add it at the end.",
   },
   {
-    title: "Teaching",
-    copy: "I love sharing what I learn. Through mentoring and YouTube, I help other designers understand the tools, systems, and thinking behind the work.",
+    title: "Growing people",
+    copy: "I love sharing what I learn: in office hours, in training sessions, through mentoring and on YouTube. The best systems teams I've seen make everyone around them better.",
     link: youtubeUrl,
   },
 ];
@@ -25,21 +25,21 @@ const AboutPage = () => {
   return (
     <>
       <Navigation />
-      <main className="about-page">
+      <main id="main" className="about-page">
         <section className="about-essay" aria-labelledby="about-title">
           <div className="about-rail">
             <h1 id="about-title">About</h1>
 
             <div className="about-copy">
               <p>
-                I'm Destiny, a product designer and design engineer working
-                across design, technology, and systems. I care about how
-                things are made, how they feel to use, and the details that
-                turn something functional into something people actually enjoy.
+                I'm Destiny, a product design leader. I build design systems
+                that people and AI agents can both build with, and I lead
+                products end to end. I care about how things are made, how they
+                feel to use, and whether they hold up once they ship.
               </p>
 
               <p>
-                I started on the technical side, spending years building
+                I started on the technical side, spending 3 years building
                 software. But the more I built, the more I found myself wanting
                 to change the experiences I was being asked to implement - the
                 interactions, the details, and how the product actually felt.
@@ -54,10 +54,21 @@ const AboutPage = () => {
               </blockquote>
 
               <p>
-                So I learned design. Today, that intersection is where I'm most
+                So I learned design, and I've spent the 7 years since in design,
+                6 of them on design systems. Today, that intersection is where I'm most
                 comfortable: shaping the experience, making the design
-                decisions, and going into the code when I need to prototype,
-                tweak, or bring an idea to life.
+                decisions, and going into the code when I need to prove an idea
+                works. That's why I ended up in design systems: it's the place
+                where design decisions become code that many teams build on.
+              </p>
+
+              <p>
+                In my current role, I lead design systems and design operations
+                for 8 teams.
+                Most of that job isn't drawing components. It's deciding what
+                belongs in the system, running the office hours and training
+                that help teams use it well, and making sure designers,
+                engineers and AI agents all build from the same source.
               </p>
 
               <p className="about-bridge">

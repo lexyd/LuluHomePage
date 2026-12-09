@@ -1,7 +1,7 @@
 .videos-page {
-  --videos-rail-width: 700px;
+  --videos-rail-width: var(--page-width);
   min-height: 100vh;
-  background: #fff;
+  background: var(--color-bg);
   color: var(--lulu-dark);
 }
 
@@ -79,8 +79,8 @@
   grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr);
   min-height: clamp(22.5rem, 34vw, 27.5rem);
   overflow: hidden;
-  background: rgba(245, 245, 245, 0.72);
-  border: 1px solid rgba(34, 34, 34, 0.08);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   border-radius: 12px;
   transition:
     background 280ms var(--ease-in-out),
@@ -143,10 +143,10 @@
 .videos-section-header h1,
 .videos-section-header h2,
 .youtube-cta-panel h2 {
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: var(--type-section-size);
   font-weight: 400;
-  letter-spacing: -2px;
-  line-height: 1.1;
+  letter-spacing: var(--type-title-tracking);
+  line-height: 1.15;
 }
 
 .video-filters {
@@ -159,8 +159,8 @@
   min-height: 2.25rem;
   padding: 0 0.9rem;
   color: var(--lulu-gray);
-  background: rgba(245, 245, 245, 0.72);
-  border: 1px solid rgba(34, 34, 34, 0.08);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   border-radius: 100px;
   font-size: 0.82rem;
   font-weight: 700;
@@ -173,8 +173,8 @@
 .video-filter:hover,
 .video-filter--active {
   color: var(--lulu-dark);
-  background: #fff;
-  border-color: rgba(34, 34, 34, 0.18);
+  background: var(--color-bg);
+  border-color: color-mix(in srgb, var(--color-text) 18%, transparent);
 }
 
 .video-grid {
@@ -192,8 +192,8 @@
   display: grid;
   gap: 0.65rem;
   padding: 1rem;
-  background: rgba(245, 245, 245, 0.72);
-  border: 1px solid rgba(34, 34, 34, 0.08);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   border-radius: 12px;
   transition:
     background 280ms var(--ease-in-out),
@@ -227,7 +227,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--lulu-light-gray);
-  border: 1px solid rgba(34, 34, 34, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   border-radius: 12px;
 }
 
@@ -249,7 +249,7 @@
   justify-content: center;
   color: var(--lulu-dark);
   background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(34, 34, 34, 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
   border-radius: 100px;
   opacity: 0.82;
   transform: translate(-50%, -50%);
@@ -276,8 +276,8 @@
   right: 0.65rem;
   bottom: 0.65rem;
   padding: 0.35rem 0.5rem;
-  color: #fff;
-  background: rgba(34, 34, 34, 0.82);
+  color: var(--color-bg);
+  background: color-mix(in srgb, var(--color-text) 82%, transparent);
   border-radius: 100px;
   font-size: 0.72rem;
   font-weight: 700;
@@ -317,8 +317,8 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(245, 245, 245, 0.72);
-  border: 1px solid rgba(34, 34, 34, 0.08);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   border-radius: 12px;
 }
 
@@ -340,12 +340,12 @@
   .video-card:hover .video-thumbnail,
   .resource-card:hover {
     color: var(--lulu-dark);
-    border-color: rgba(34, 34, 34, 0.18);
+    border-color: color-mix(in srgb, var(--color-text) 18%, transparent);
   }
 
   .featured-video-card:hover,
   .resource-card:hover {
-    background: rgba(245, 245, 245, 0.92);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
   }
 
   .resource-card:hover {
@@ -359,7 +359,7 @@
 
   .featured-video-card:hover .video-play-indicator,
   .video-card:hover .video-play-indicator {
-    background: #fff;
+    background: var(--color-bg);
     opacity: 1;
   }
 }
@@ -416,5 +416,24 @@
   .video-thumbnail img,
   .video-play-indicator {
     transition: none;
+  }
+}
+
+.videos-section-header h1 {
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-leading);
+}
+
+@media (min-width: 901px) {
+  .video-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* On desktop the video grid breaks out of the text column, centred under it */
+@media (min-width: 901px) {
+  .video-grid {
+    width: min(var(--page-wide), calc(100vw - 4rem));
+    margin-left: calc(50% - min(var(--page-wide), calc(100vw - 4rem)) / 2);
   }
 }

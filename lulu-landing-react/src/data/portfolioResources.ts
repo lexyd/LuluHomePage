@@ -1,5 +1,8 @@
+import type { WorkTopic } from "./projects";
+
 export type PortfolioCaseStudy = {
   title: string;
+  topics?: WorkTopic[];
   eyebrow: string;
   description: string;
   image: string;
@@ -17,6 +20,7 @@ export type WrittenResource = {
 export const portfolioCaseStudies: PortfolioCaseStudy[] = [
   {
     title: "Sprout Design Systems - Branch International",
+    topics: ["Design systems"],
     eyebrow: "Design Systems",
     description:
       "A design-system case study for Branch International, covering foundations, component decisions, and the structure needed to support a growing product team.",
@@ -25,6 +29,7 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
   },
   {
     title: "Chat Bot A.i",
+    topics: ["AI", "Interaction"],
     eyebrow: "AI Interaction",
     description:
       "An AI chat experience focused on patient analysis, conversational flow, and making suggested actions feel clear inside a compact mobile interface.",
@@ -33,6 +38,7 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
   },
   {
     title: "Invest",
+    topics: ["Interaction"],
     eyebrow: "Finance",
     description:
       "A mobile investment concept exploring how savings goals, fixed investments, and simple financial decisions can be presented with less friction.",
@@ -41,6 +47,7 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
   },
   {
     title: "Redefining Systems Spacing",
+    topics: ["Design systems"],
     eyebrow: "Design Systems",
     description:
       "A focused design-system study on spacing rules, rhythm, and how layout decisions can become more consistent across product surfaces.",
@@ -57,13 +64,5 @@ export const writtenResources: WrittenResource[] = [
     description:
       "A practical article about making design systems easier to maintain, scale, and use across product teams.",
     href: "https://medium.com/design-bootcamp/how-to-create-an-efficient-design-system-e1166144eded",
-  },
-  {
-    title: "Dealing with burnout",
-    source: "Medium",
-    category: "Career",
-    description:
-      "A personal design-career article on recognizing burnout and building a healthier relationship with creative work.",
-    href: "https://medium.com/@destinyihejirika",
   },
 ];

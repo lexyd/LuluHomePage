@@ -1,0 +1,282 @@
+/* Password screen for private case studies: one centred column.
+   Uses the site tokens and the nav's pill shape, hover lift and slot-roll text. */
+
+.gate-page {
+  display: grid;
+  place-items: center;
+  min-height: min(100vh, 52rem);
+  padding: 9rem 1.5rem 6rem;
+}
+
+/* The site fades every top-level section in from opacity 0 (App.css); this page runs
+   its own entrance, so it must end fully visible. */
+main.gate-page > .gate {
+  opacity: 1;
+  transform: none;
+}
+
+.gate {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  width: min(100%, 30rem);
+  text-align: center;
+}
+
+.gate-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.gate-lock-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.gate .projects-eyebrow {
+  margin: 0;
+}
+
+.gate-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: var(--type-title-tracking);
+  line-height: var(--type-title-leading);
+  text-wrap: balance;
+}
+
+.gate-help,
+.gate-request {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.gate-help {
+  max-width: 26rem;
+}
+
+.gate-form {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.gate-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Pill input, matching the nav and filter chips */
+.gate-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 100px;
+  font: inherit;
+  transition:
+    border-color 0.3s var(--ease-in-out),
+    box-shadow 0.3s var(--ease-in-out);
+}
+
+.gate-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.gate-input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.gate-input:focus-visible {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px var(--color-surface-2);
+}
+
+.gate-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Primary button: the nav's active pill (solid text colour), with its hover motion */
+.gate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  overflow: hidden;
+  color: var(--color-bg);
+  background: var(--lulu-dark);
+  border: 0;
+  border-radius: 100px;
+  font-family: "Saans", "Saana", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease-in-out),
+    box-shadow 0.3s var(--ease-in-out);
+}
+
+.gate-button-icon,
+.gate-button-text {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-in-out);
+}
+
+.gate-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.gate-button:disabled,
+.gate-input:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.gate-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.gate-request a,
+.gate-help a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.gate-request a:hover,
+.gate-help a:hover {
+  color: var(--color-accent);
+}
+
+.gate-back {
+  margin-top: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.gate-back:hover {
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The column rises in, like the site's other entrances */
+  main.gate-page > .gate {
+    animation: gateRise 0.6s var(--ease-curve) both;
+  }
+
+  /* Same hover as the nav: a slight lift, the icon grows, the label rolls */
+  .gate-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .gate-button:hover:not(:disabled) .gate-button-icon {
+    transform: scale(1.1);
+  }
+
+  .gate-button:hover:not(:disabled) .gate-button-text {
+    animation: ctaSlotRoll 420ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  /* While unlocking, the lock gently pulses */
+  .gate-button:disabled .gate-button-icon {
+    animation: gatePulse 1s var(--ease-in-out) infinite;
+  }
+
+  /* A wrong password gives the column a small shake */
+  main.gate-page > .gate--retry {
+    animation: gateShake 0.4s var(--ease-in-out);
+  }
+
+  .gate-error {
+    animation: gateFade 0.3s var(--ease-out);
+  }
+}
+
+@keyframes gateRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gateFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gatePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes gateShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@media (max-width: 520px) {
+  .gate-page {
+    padding: 7rem 1rem 4rem;
+  }
+
+  .gate-row {
+    flex-direction: column;
+  }
+}

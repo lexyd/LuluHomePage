@@ -1,6 +1,6 @@
 .app {
   min-height: 100vh;
-  background: #fff;
+  background: var(--color-bg);
 }
 
 main {

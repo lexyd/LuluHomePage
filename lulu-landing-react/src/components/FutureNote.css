@@ -2,13 +2,17 @@
   width: min(100%, 1440px);
   margin: 0 auto;
   padding: 4.5rem 2rem 2.5rem;
-  background: #fff;
+  background: var(--color-bg);
   color: var(--lulu-dark);
 }
 
 .future-note-rail {
-  width: min(100%, 760px);
+  width: min(100%, var(--page-width));
   margin: 0 auto;
+}
+
+.future-note p {
+  max-width: 670px;
 }
 
 .future-note h2 {

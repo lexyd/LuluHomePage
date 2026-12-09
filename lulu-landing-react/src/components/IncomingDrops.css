@@ -1,11 +1,11 @@
 .incoming-drops-section {
-  --home-card-radius: 16px;
-  background: #fff;
+  --home-card-radius: 8px;
+  background: var(--color-bg);
   padding: 0;
 }
 
 .drops-container {
-  width: min(calc(100% - 4rem), 760px);
+  width: min(calc(100% - 4rem), var(--page-width));
   max-width: none;
   margin: 0 auto;
   padding: 0.75rem 0 3.5rem;
@@ -30,7 +30,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #e5e5e5;
+  background: var(--color-surface-2);
   border-radius: var(--home-card-radius);
 }
 
@@ -45,7 +45,7 @@
 
 .drop-image--phone-stage,
 .drop-image--contain {
-  background: #222;
+  background: var(--color-media);
 }
 
 .drop-image img.drop-media--phone-stage,
@@ -137,9 +137,9 @@
   width: min(100%, 19rem);
   gap: 0.28rem;
   padding: 0.78rem 0.85rem;
-  color: var(--lulu-dark);
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.68);
+  color: var(--color-text);
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(18px);
@@ -147,7 +147,7 @@
 }
 
 .drop-meta {
-  color: rgba(34, 34, 34, 0.62);
+  color: var(--color-text-muted);
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.035em;
@@ -168,7 +168,7 @@
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  color: rgba(34, 34, 34, 0.68);
+  color: var(--color-text-muted);
   font-size: 0.76rem;
   line-height: 1.3;
   -webkit-box-orient: vertical;
@@ -176,7 +176,7 @@
 }
 
 .drop-card:focus-visible {
-  outline: 2px solid #222;
+  outline: 2px solid var(--color-text);
   outline-offset: 4px;
 }
 
@@ -261,4 +261,142 @@
   .drop-overlay {
     transition: none;
   }
+}
+
+/* Selected work: header, and a lead card across the full width */
+.drops-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.drops-label {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.drops-link {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0 1rem;
+  flex-shrink: 0;
+  color: var(--color-text);
+  text-decoration: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.drops-link:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+  transform: translateY(-2px);
+}
+
+.drops-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.drops-grid--lead > :first-child {
+  grid-column: 1 / -1;
+}
+
+/* Every card uses the covers' own 16:10 shape, so the framed window is never cut */
+.drops-grid--lead .drop-image {
+  aspect-ratio: 16 / 10;
+}
+
+.drops-grid--lead .drop-image img {
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drops-link,
+  .drops-link:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+.drop-caption {
+  display: none;
+}
+
+.drops-grid--lead .drop-overlay,
+.drops-grid--lead .drop-image::after {
+  display: none;
+}
+
+.drops-grid--lead .drop-caption {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 0.15rem 0;
+}
+
+.drop-caption-meta {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.drop-caption h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.drop-caption p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* The lead project's title is one step up, so it reads as the lead */
+.drops-grid--lead > :first-child .drop-caption h3 {
+  font-size: var(--type-section-size);
+  letter-spacing: var(--type-title-tracking);
+}
+
+/* Short label on the left, Private on the right */
+.drops-grid--lead .drop-caption-meta {
+  justify-content: space-between;
+}
+
+/* Hover: the same lift as the cards on the Work page */
+.drops-grid--lead .drop-image {
+  transition: box-shadow 0.3s var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drops-grid--lead .drop-card {
+    transition: transform 0.3s var(--ease-in-out);
+  }
+
+  .drops-grid--lead .drop-card:hover,
+  .drops-grid--lead .drop-card:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+.drops-grid--lead .drop-card:hover .drop-image,
+.drops-grid--lead .drop-card:focus-visible .drop-image {
+  box-shadow: var(--shadow-card-hover);
 }

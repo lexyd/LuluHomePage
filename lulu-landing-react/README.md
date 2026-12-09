@@ -71,3 +71,28 @@ export default defineConfig([
   },
 ])
 ```
+
+## Password-protected case studies
+
+Four case studies are private: Building an Agentic Design System for 8 Teams, From Prompt to Figma,
+MRCL Drive and Running the Design System. Their content never ships as readable text.
+
+- Their stories live in `private/case-studies/<slug>.json`, and their images and prototypes in `private/assets/`.
+  `private/` is gitignored and never leaves your machine. The repository is public, so it must stay that way.
+- `npm run dev` and `npm run build` first run `scripts/encrypt-case-studies.mjs`, which encrypts each story
+  and file (AES-256-GCM, key from the password with PBKDF2) into `public/protected/`. That folder **is**
+  committed: it is the only form of the case studies that goes to GitHub and Netlify.
+- On Netlify there is no `private/` folder, so the script keeps the committed encrypted files as they are.
+  Netlify never needs the password.
+- Visitors see a password screen. The right password decrypts the case study in their browser and is
+  remembered for that browser tab.
+
+**Setting or changing the password.** Write it in `private/password.txt` (or set `CASE_STUDY_PASSWORD`),
+run `npm run encrypt`, then commit `public/protected/`. Old passwords stop working once that deploys.
+Never write the password in a tracked file.
+
+**Editing a private case study.** Edit its JSON in `private/case-studies/`. Image and prototype paths in it
+(`/images/...`, `/prototypes/...`) point into `private/assets/`. Run `npm run dev` or `npm run encrypt`,
+then commit the changed files in `public/protected/`.
+
+**Back up `private/`.** It is not in git, so keep a copy somewhere safe (a private drive or a private repo).

@@ -1,0 +1,761 @@
+/* Story case study template: three reading depths (skim, story, deep dive).
+   Builds on ProjectDetailPage.css and the site tokens in index.css. */
+
+.story-page {
+  --story-line: color-mix(in srgb, var(--color-text) 10%, transparent);
+  --story-surface: var(--lulu-light-gray);
+  --story-dark: #0b0b0b;
+}
+
+.story-rail {
+  display: grid;
+  gap: 0;
+}
+
+/* ---------- Depth 1: skim ---------- */
+
+.story-intro h1 {
+  max-width: 820px;
+  font-size: var(--type-title-size);
+  letter-spacing: var(--type-title-tracking);
+  line-height: var(--type-title-leading);
+}
+
+.story-intro p {
+  max-width: 680px;
+}
+
+.story-compare {
+  margin-top: 2.5rem;
+}
+
+.story-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.story-compare-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.story-compare-item {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.story-compare-label {
+  color: var(--lulu-gray);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.story-compare-item--after .story-compare-label {
+  color: var(--lulu-dark);
+}
+
+.story-compare-item .story-figure-frame {
+  background: var(--story-dark);
+}
+
+.story-compare-caption {
+  margin-top: 0.9rem;
+  max-width: 680px;
+  color: var(--lulu-gray);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.story-snapshot {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.story-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.story-stat {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.15rem 1.25rem;
+  background: var(--story-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
+  border-radius: 8px;
+}
+
+.story-stat strong {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.story-stat span {
+  color: var(--lulu-gray);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* ---------- Shared section pieces ---------- */
+
+.story-section {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--story-line);
+}
+
+.story-section-header {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.story-section-header h2 {
+  max-width: 720px;
+  font-size: var(--type-section-size);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.14;
+}
+
+.story-copy {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 680px;
+}
+
+.story-copy p,
+.story-lead {
+  color: var(--lulu-gray);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.story-lead {
+  max-width: 680px;
+}
+
+.story-note {
+  color: var(--lulu-gray);
+  font-size: 0.85rem;
+}
+
+.story-figure {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.story-figure-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--story-dark);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 8px;
+}
+
+.story-figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-figure--light .story-figure-frame {
+  background: #ffffff;
+}
+
+.story-figure figcaption {
+  color: var(--lulu-gray);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.story-figure-frame.story-placeholder,
+.story-compare-item .story-figure-frame.story-placeholder {
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  min-height: 16rem;
+  padding: 2rem;
+  text-align: center;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--story-surface),
+    var(--story-surface) 12px,
+    var(--color-surface-2) 12px,
+    var(--color-surface-2) 24px
+  );
+  border: 1px dashed color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+
+.story-placeholder-tag {
+  color: var(--lulu-gray);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.story-placeholder strong {
+  max-width: 28rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ---------- Problem with callouts ---------- */
+
+/* Text first, then the figure at full page width so its detail stays readable */
+.story-problem-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.story-problem-layout .story-copy {
+  max-width: 680px;
+}
+
+.story-callout-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+  list-style: none;
+}
+
+.story-callout-list li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.story-callout-number,
+.story-callout-marker {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-bg);
+  background: var(--lulu-red);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.story-callout-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(211, 19, 52, 0.25);
+}
+
+/* ---------- Insight ---------- */
+
+.story-statement {
+  max-width: 760px;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+}
+
+/* ---------- Decisions ---------- */
+
+.story-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.story-decision {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  background: var(--story-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
+  border-radius: 8px;
+}
+
+.story-decision h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.story-decision dl {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.story-decision dt {
+  color: var(--lulu-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.story-decision dd {
+  margin-top: 0.15rem;
+  color: var(--lulu-gray);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* ---------- Leadership ---------- */
+
+.story-leadership-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--story-line);
+}
+
+.story-leadership-list > div {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.25rem 1.1rem 0;
+  border-bottom: 1px solid var(--story-line);
+}
+
+.story-leadership-list dt {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.story-leadership-list dd {
+  color: var(--lulu-gray);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* ---------- Walkthrough ---------- */
+
+.story-steps {
+  display: grid;
+  gap: 2rem;
+  list-style: none;
+}
+
+.story-step {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.32fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.story-step-copy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.story-step-number {
+  color: var(--lulu-red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.story-step-copy h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.story-step-copy p {
+  color: var(--lulu-gray);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* ---------- Embedded prototype ---------- */
+
+.story-embed {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.story-embed-frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--story-dark);
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 8px;
+}
+
+.story-embed-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.story-embed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: var(--lulu-gray);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.story-embed-bar a,
+.story-embed-mobile a {
+  color: var(--lulu-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-embed-mobile {
+  display: none;
+  color: var(--lulu-gray);
+  font-size: 0.9rem;
+}
+
+/* ---------- Prototype gallery ---------- */
+
+.story-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+
+.story-gallery-card,
+.story-gallery-card:hover {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  color: var(--color-text);
+}
+
+.story-gallery-card .story-figure-frame {
+  transition:
+    border-color 280ms var(--ease-in-out),
+    box-shadow 360ms var(--ease-out);
+}
+
+.story-gallery-card .story-figure-frame {
+  aspect-ratio: 16 / 10;
+}
+
+.story-gallery-card .story-figure-frame img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 600ms var(--ease-out);
+}
+
+.story-gallery-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.story-gallery-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.story-gallery-open {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 220ms var(--ease-in-out);
+}
+
+.story-gallery-description {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.story-gallery-credit {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .story-gallery-card:hover .story-figure-frame {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .story-gallery-card:hover .story-figure-frame img {
+    transform: scale(1.02);
+  }
+
+  .story-gallery-card:hover .story-gallery-open {
+    color: var(--color-accent);
+  }
+}
+
+.story-gallery-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .story-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-gallery-card .story-figure-frame img {
+    transition: none;
+  }
+
+  .story-gallery-card:hover .story-figure-frame img {
+    transform: none;
+  }
+}
+
+/* ---------- Impact ---------- */
+
+.story-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.story-impact-item {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 1.15rem 1.15rem 1.3rem;
+  background: var(--story-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
+  border-radius: 8px;
+}
+
+.story-impact-item strong {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.story-impact-item h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.story-impact-item p {
+  color: var(--lulu-gray);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* ---------- Deep dive (collapsed) ---------- */
+
+.story-detail-list {
+  display: grid;
+  border-top: 1px solid var(--story-line);
+}
+
+.story-detail {
+  border-bottom: 1px solid var(--story-line);
+}
+
+.story-detail summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.25rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.story-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-detail summary:focus-visible {
+  outline: 2px solid var(--lulu-dark);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.story-detail-title {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.story-detail-summary {
+  color: var(--lulu-gray);
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+.story-detail-icon {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.story-detail-icon::before,
+.story-detail-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.8rem;
+  height: 1.5px;
+  background: var(--lulu-dark);
+  transform: translate(-50%, -50%);
+  transition: transform 260ms var(--ease-in-out);
+}
+
+.story-detail-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.story-detail[open] .story-detail-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.story-detail-body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0 0 1.6rem;
+}
+
+.story-detail-body p,
+.story-detail-body li {
+  max-width: 680px;
+  color: var(--lulu-gray);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.story-detail-body ul {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.1rem;
+}
+
+.story-detail-media {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.story-detail-media--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------- Reflection ---------- */
+
+.story-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.story-reflection-grid h3 {
+  margin-bottom: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.story-reflection-grid p,
+.story-reflection-grid li {
+  color: var(--lulu-gray);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.story-reflection-grid ul {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+}
+
+.story-page .project-detail-closing {
+  margin-top: 4rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .story-impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-reflection-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-embed-frame,
+  .story-embed-bar {
+    display: none;
+  }
+
+  .story-embed-mobile {
+    display: block;
+  }
+
+  .story-compare-grid,
+  .story-problem-layout,
+  .story-decision-grid,
+  .story-leadership-list,
+  .story-step,
+  .story-detail-media--grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .story-section {
+    margin-top: 3.25rem;
+  }
+
+  .story-detail summary {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+  }
+
+  .story-detail-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .story-impact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-detail-icon::before,
+  .story-detail-icon::after {
+    transition: none;
+  }
+}
+
+/* The header (breadcrumb, title, outcome line) sits in the same text column
+   as every other page; the hero and sections below use the wide width. */
+.story-page .project-detail-breadcrumb,
+.story-page .story-intro {
+  width: min(100%, var(--page-width));
+  margin-right: auto;
+  margin-left: auto;
+}
