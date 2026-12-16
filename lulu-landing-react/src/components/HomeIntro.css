@@ -47,10 +47,15 @@
   line-height: 1.55;
 }
 
-/* Three facts in a row: the number large, what it means underneath */
+.home-intro-today p + p {
+  margin-top: 1rem;
+}
+
+/* Facts in one row, however many: the number large, what it means underneath */
 .home-intro-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin: 2.5rem 0 0;
   padding-top: 1.5rem;
@@ -95,6 +100,7 @@
 
 @media (max-width: 480px) {
   .home-intro-facts {
+    grid-auto-flow: row;
     grid-template-columns: 1fr;
     gap: 1rem;
   }

@@ -32,15 +32,15 @@ const AboutPage = () => {
 
             <div className="about-copy">
               <p>
-                I'm Destiny, a product design leader. I build design systems
-                that people and AI agents can both build with, and I lead
-                products end to end. I care about how things are made, how they
+                I'm Destiny, a product design leader with 10 years of
+                experience designing and building digital products. I build
+                design systems that people and AI agents can both build with, and I
+                lead products end to end. I care about how things are made, how they
                 feel to use, and whether they hold up once they ship.
               </p>
 
               <p>
-                I started on the technical side, spending 3 years building
-                software. But the more I built, the more I found myself wanting
+                I started on the technical side, as a software engineer. But the more I built, the more I found myself wanting
                 to change the experiences I was being asked to implement - the
                 interactions, the details, and how the product actually felt.
               </p>
@@ -54,8 +54,7 @@ const AboutPage = () => {
               </blockquote>
 
               <p>
-                So I learned design, and I've spent the 7 years since in design,
-                6 of them on design systems. Today, that intersection is where I'm most
+                So I moved fully into design. Today, that intersection is where I'm most
                 comfortable: shaping the experience, making the design
                 decisions, and going into the code when I need to prove an idea
                 works. That's why I ended up in design systems: it's the place
